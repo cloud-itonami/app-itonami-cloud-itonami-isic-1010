@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-101-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic1010",
+  "ontologySha256": "0454b201a5ee2b4c52a7817fe5b41988b9eb9483f6ccba1b6aadbb8ac63835fb",
+  "ontologyMetadataSha256": "9665b78ec48adf49846e714df78655a4c414fd099fb905de4aafd4d70da2bd09",
+  "sdkTreeSha256": "409db383adf4d3e7ec96ce0a2052a16f83d0436dc88365744095c799bdb1726c",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bce9ca9acc3a68e553484edf4f7e3928800c0b2476e2dfa16001d5b87845c2b2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "86437bc95626c9a4915182707516fc4226895d641f58748715713cbeb7afe639"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "711e04f7fe35707cc9525dece5f78ad9afe0d043a9c159a6c972104f56952f0b"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRobotWorkOrder.ts",
+      "sha256": "fb0956340a8cd5f6733d414142ec1e0ebe2f79efb9182304b37c537688a407b2"
+    },
+    {
+      "path": "sdk/ontology/actions/flagColdChainBreach.ts",
+      "sha256": "01e3f503f85d01958949889684f40dca9779d42300ad1710ccdb5fbc5c724b18"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateRecallAssessment.ts",
+      "sha256": "0659e13a22e939ef8bf10693e11409aaf31c5fdc0e937bfeb17d8c520ba6a619"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHaccpMeasurement.ts",
+      "sha256": "a8003a448e8a7f256358ec8fd2ec471f3e77e40013acb6807a8da8676e20e399"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIntakeLot.ts",
+      "sha256": "1eb7f6702be2c53565bf7e58ae425dfe8265fe1686c83ed0d3fbe7ce8bab6536"
+    },
+    {
+      "path": "sdk/ontology/actions/submitGovernorApproval.ts",
+      "sha256": "694afb471fe0c57f283710eb4042c3f3303d0d7b00feddd4b046d51a3d1ef3e3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f0cefde105c6ee0c2877132205820efe7c01ee3f3ad611754d0974670dbcfc8d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "838e10783b0fc489e871161e755da4de27014c011d11232a68e27c74d1270680"
+    },
+    {
+      "path": "sdk/ontology/objects/ColdChainRecord.ts",
+      "sha256": "4f70300c8bdb9d47102c502a4c34ffcf31d46010a543511c47e7350da594055d"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorApproval.ts",
+      "sha256": "654ccddc3606be5b8a5a688d205ca1ad2382820e724c121fd3afbec4e4542d03"
+    },
+    {
+      "path": "sdk/ontology/objects/HaccpCheckpoint.ts",
+      "sha256": "78568f792e63b65b3021a6cf551f50d66ff138fcc84cfe0eb03962ac640ff76f"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessingLot.ts",
+      "sha256": "92f0e2f0293224006ff6c24f9a6cb327d4eb62ed8a5d053951837b5fb18acad2"
+    },
+    {
+      "path": "sdk/ontology/objects/RecallAssessment.ts",
+      "sha256": "348afa003fa97a1e39ecd93f71e503f8aa5b2ac2f83d059c528ec50aafeadff9"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotWorkOrder.ts",
+      "sha256": "994e0d60865ac36906267d754111a762f60c535601df16b84e2042ab1f4295f9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
