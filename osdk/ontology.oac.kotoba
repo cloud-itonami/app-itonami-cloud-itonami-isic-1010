@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1010
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.meatprocessinggovernance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1010")
+  (:iri-base "https://itonami.cloud/ns/meat-processing-governance#")
+
+  (class :meat-processing-governance/ProcessingLot
+    (:extends [:kotoba/Resource])
+    (:implements [:meat-processing-governance/DomainGovernedArtifact])
+    (:primary-key :meat-processing-governance/lotId)
+    (:required [:meat-processing-governance/lotId :meat-processing-governance/originFacilityId :meat-processing-governance/intakeTimestamp :meat-processing-governance/weightKg :meat-processing-governance/animalType :meat-processing-governance/isRecallEligible])
+    (:invariant "A ProcessingLot cannot transition to a dispatched state unless it has at least one HaccpCheckpoint with isWithinRange=true and no ColdChainR")
+    (:meaning "Enforces that every ProcessingLot maintains an unbroken chain of HACCP checkpoints and cold chain records from intake to dispatch."))
+
+  (class :meat-processing-governance/HaccpCheckpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:meat-processing-governance/DomainGovernedArtifact])
+    (:primary-key :meat-processing-governance/checkpointId)
+    (:required [:meat-processing-governance/checkpointId :meat-processing-governance/criticalLimitMin :meat-processing-governance/criticalLimitMax :meat-processing-governance/lastMeasuredValue :meat-processing-governance/isWithinRange :meat-processing-governance/lastMeasurementTimestamp :meat-processing-governance/lotId])
+    (:invariant "A RobotWorkOrder's approvingApproval must have decision='approved' and isAuditLedgerEntry=true before the work order becomes executable.")
+    (:meaning "Ensures no RobotWorkOrder is dispatched without a corresponding approved GovernorApproval."))
+
+  (class :meat-processing-governance/ColdChainRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:meat-processing-governance/DomainGovernedArtifact])
+    (:primary-key :meat-processing-governance/coldChainId)
+    (:required [:meat-processing-governance/coldChainId :meat-processing-governance/associatedLotId :meat-processing-governance/temperatureCelsius :meat-processing-governance/durationMinutes :meat-processing-governance/storageZone :meat-processing-governance/isBreachDetected :meat-processing-governance/lotId])
+    (:invariant "If a RecallAssessment has isRecallRecommended=true, all ProcessingLots sharing a ColdChainRecord with the targetLotId must also be assessed.")
+    (:meaning "Guarantees that recall assessments cover all downstream lots connected through shared cold chain segments."))
+
+  (class :meat-processing-governance/GovernorApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:meat-processing-governance/DomainGovernedArtifact])
+    (:primary-key :meat-processing-governance/approvalId)
+    (:required [:meat-processing-governance/approvalId :meat-processing-governance/actionType :meat-processing-governance/decision :meat-processing-governance/rationale :meat-processing-governance/decisionTimestamp :meat-processing-governance/isAuditLedgerEntry :meat-processing-governance/checkpointId])
+    (:invariant "A RobotWorkOrder's safetyClass must be a valid entry in the fleet's robotics safety registry and cannot be downgraded below the governor-ass")
+    (:meaning "Enforces that robot work orders respect the robotics safety class constraints defined in the fleet configuration."))
+
+  (class :meat-processing-governance/RobotWorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:meat-processing-governance/DomainGovernedArtifact])
+    (:primary-key :meat-processing-governance/workOrderId)
+    (:required [:meat-processing-governance/workOrderId :meat-processing-governance/robotFleetId :meat-processing-governance/taskDescription :meat-processing-governance/estimatedDurationMinutes :meat-processing-governance/safetyClass :meat-processing-governance/isCompleted :meat-processing-governance/approvalId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A dispatched work order for a robotic agent to execute physical processing tasks under governor supervision."))
+
+  (class :meat-processing-governance/RecallAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:meat-processing-governance/DomainGovernedArtifact])
+    (:primary-key :meat-processing-governance/assessmentId)
+    (:required [:meat-processing-governance/assessmentId :meat-processing-governance/targetLotId :meat-processing-governance/riskScore :meat-processing-governance/recallScope :meat-processing-governance/assessmentTimestamp :meat-processing-governance/isRecallRecommended :meat-processing-governance/lotId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An evaluation record determining whether a processing lot requires a product recall and the scope of that recall."))
+
+  (relation :meat-processing-governance/lotHasCheckpoint
+    (:from :meat-processing-governance/ProcessingLot)
+    (:to :meat-processing-governance/HaccpCheckpoint)
+    (:foreign-key :meat-processing-governance/lotId))
+
+  (relation :meat-processing-governance/lotTrackedByColdChain
+    (:from :meat-processing-governance/ProcessingLot)
+    (:to :meat-processing-governance/ColdChainRecord)
+    (:foreign-key :meat-processing-governance/lotId))
+
+  (relation :meat-processing-governance/checkpointGatedByApproval
+    (:from :meat-processing-governance/HaccpCheckpoint)
+    (:to :meat-processing-governance/GovernorApproval)
+    (:foreign-key :meat-processing-governance/checkpointId))
+
+  (relation :meat-processing-governance/approvalDispatchesWorkOrder
+    (:from :meat-processing-governance/GovernorApproval)
+    (:to :meat-processing-governance/RobotWorkOrder)
+    (:foreign-key :meat-processing-governance/approvalId))
+
+  (relation :meat-processing-governance/lotEvaluatedByRecall
+    (:from :meat-processing-governance/ProcessingLot)
+    (:to :meat-processing-governance/RecallAssessment)
+    (:foreign-key :meat-processing-governance/lotId))
+
+  (action :meat-processing-governance/register-intake-lot
+    (:target :meat-processing-governance/ProcessingLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new raw material lot at intake with origin, weight, and species metadata, initiating traceability."))
+
+  (action :meat-processing-governance/record-haccp-measurement
+    (:target :meat-processing-governance/HaccpCheckpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a sensor reading at a critical control point and evaluates whether the value is within critical limits."))
+
+  (action :meat-processing-governance/flag-cold-chain-breach
+    (:target :meat-processing-governance/ColdChainRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a cold chain segment as having a temperature excursion and triggers governor review."))
+
+  (action :meat-processing-governance/submit-governor-approval
+    (:target :meat-processing-governance/GovernorApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a proposed action to the independent meat-processing governor for approval or rejection."))
+
+  (action :meat-processing-governance/dispatch-robot-work-order
+    (:target :meat-processing-governance/RobotWorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and dispatches a robotic work order to a fleet for physical processing execution under governor supervision."))
+
+  (action :meat-processing-governance/initiate-recall-assessment
+    (:target :meat-processing-governance/RecallAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a recall evaluation for a processing lot based on contamination risk or safety incident triggers."))
+
+)
