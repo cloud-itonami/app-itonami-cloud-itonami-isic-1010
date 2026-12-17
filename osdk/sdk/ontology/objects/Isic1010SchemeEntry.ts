@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessingLot } from './ProcessingLot.js';
+import type { Isic1010ConceptNode } from './Isic1010ConceptNode.js';
+import type { Isic1010Receipt } from './Isic1010Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RecallAssessment {
+export namespace Isic1010SchemeEntry {
   export type PropertyKeys =
-    | 'assessmentId'
-    | 'assessmentTimestamp'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRecallRecommended'
-    | 'lotId'
-    | 'recallScope'
-    | 'riskScore'
-    | 'targetLotId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatedLot: $SingleLinkAccessor<ProcessingLot>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic1010ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic1010Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace RecallAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsRecallRecommended'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRecallRecommended: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lotId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecallScope'
+     *   display name: 'RevisionLabel'
      */
-    readonly recallScope: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'SchemeCode'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetLotId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly targetLotId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace RecallAssessment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RecallAssessment, RecallAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1010SchemeEntry, Isic1010SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecallAssessment.Props = keyof RecallAssessment.Props,
-  > = $Osdk.Instance<RecallAssessment, OPTIONS, K>;
+    K extends keyof Isic1010SchemeEntry.Props = keyof Isic1010SchemeEntry.Props,
+  > = $Osdk.Instance<Isic1010SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecallAssessment.Props = keyof RecallAssessment.Props,
+    K extends keyof Isic1010SchemeEntry.Props = keyof Isic1010SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RecallAssessment extends $ObjectTypeDefinition {
+export interface Isic1010SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RecallAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Isic1010SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RecallAssessment.ObjectSet;
-    props: RecallAssessment.Props;
-    linksType: RecallAssessment.Links;
-    strictProps: RecallAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'RecallAssessment';
-    description: 'An evaluation record determining whether a processing lot requires a product recall and the scope of that recall.';
-    displayName: 'Recall Assessment';
+    objectSet: Isic1010SchemeEntry.ObjectSet;
+    props: Isic1010SchemeEntry.Props;
+    linksType: Isic1010SchemeEntry.Links;
+    strictProps: Isic1010SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic1010SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-1010).';
+    displayName: 'ISIC-1010 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface RecallAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedLot: $ObjectMetadata.Link<ProcessingLot, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic1010ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic1010Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalParentScheme'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface RecallAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRecallRecommended'
+       *   display name: 'OntologyVerificationState'
        */
-      isRecallRecommended: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      lotId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecallScope'
+       *   display name: 'RevisionLabel'
        */
-      recallScope: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'SchemeCode'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetLotId'
+       *   display name: 'SchemeEntryId'
        */
-      targetLotId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface RecallAssessment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RecallAssessment';
+    rid: 'ri.Isic1010SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RecallAssessment = {
+export const Isic1010SchemeEntry = {
   type: 'object',
-  apiName: 'RecallAssessment',
+  apiName: 'Isic1010SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RecallAssessment',
+    rid: 'ri.Isic1010SchemeEntry',
   },
-} satisfies RecallAssessment & { internalDoNotUseMetadata: { rid: string } } as RecallAssessment;
+} satisfies Isic1010SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic1010SchemeEntry;
