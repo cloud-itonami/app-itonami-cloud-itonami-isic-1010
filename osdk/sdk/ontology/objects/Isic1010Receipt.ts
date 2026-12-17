@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessingLot } from './ProcessingLot.js';
+import type { Isic1010SchemeEntry } from './Isic1010SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,51 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ColdChainRecord {
+export namespace Isic1010Receipt {
   export type PropertyKeys =
-    | 'associatedLotId'
-    | 'coldChainId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationMinutes'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBreachDetected'
-    | 'lotId'
-    | 'storageZone'
-    | 'temperatureCelsius'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly trackedLot: $SingleLinkAccessor<ProcessingLot>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1010SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssociatedLotId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly associatedLotId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ColdChainId'
-     */
-    readonly coldChainId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +70,39 @@ export namespace ColdChainRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsBreachDetected'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBreachDetected: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotId'
+     *   display name: 'ReceiptId'
      */
-    readonly lotId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StorageZone'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly storageZone: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TemperatureCelsius'
+     *   display name: 'RootCid'
      */
-    readonly temperatureCelsius: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ColdChainRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ColdChainRecord, ColdChainRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1010Receipt, Isic1010Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ColdChainRecord.Props = keyof ColdChainRecord.Props,
-  > = $Osdk.Instance<ColdChainRecord, OPTIONS, K>;
+    K extends keyof Isic1010Receipt.Props = keyof Isic1010Receipt.Props,
+  > = $Osdk.Instance<Isic1010Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ColdChainRecord.Props = keyof ColdChainRecord.Props,
+    K extends keyof Isic1010Receipt.Props = keyof Isic1010Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ColdChainRecord extends $ObjectTypeDefinition {
+export interface Isic1010Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ColdChainRecord';
-  primaryKeyApiName: 'coldChainId';
+  apiName: 'Isic1010Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ColdChainRecord.ObjectSet;
-    props: ColdChainRecord.Props;
-    linksType: ColdChainRecord.Links;
-    strictProps: ColdChainRecord.StrictProps;
-    requiredProps: 'coldChainId';
-    apiName: 'ColdChainRecord';
-    description: 'Temperature and time-at-temperature telemetry for a shipment or storage segment in the cold chain.';
-    displayName: 'Cold Chain Record';
+    objectSet: Isic1010Receipt.ObjectSet;
+    props: Isic1010Receipt.Props;
+    linksType: Isic1010Receipt.Links;
+    strictProps: Isic1010Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1010Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1010.';
+    displayName: 'ISIC-1010 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,42 +160,30 @@ export interface ColdChainRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedLot: $ObjectMetadata.Link<ProcessingLot, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1010SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'coldChainId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssociatedLotId'
+       *   display name: 'CanonicalTargetId'
        */
-      associatedLotId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ColdChainId'
-       */
-      coldChainId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +205,39 @@ export interface ColdChainRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBreachDetected'
+       *   display name: 'OntologyVerificationState'
        */
-      isBreachDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotId'
+       *   display name: 'ReceiptId'
        */
-      lotId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorageZone'
+       *   display name: 'RepositoryAnchorId'
        */
-      storageZone: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TemperatureCelsius'
+       *   display name: 'RootCid'
        */
-      temperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ColdChainRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ColdChainRecord';
+    rid: 'ri.Isic1010Receipt';
     status: 'ACTIVE';
-    titleProperty: 'coldChainId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ColdChainRecord = {
+export const Isic1010Receipt = {
   type: 'object',
-  apiName: 'ColdChainRecord',
+  apiName: 'Isic1010Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'coldChainId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ColdChainRecord',
+    rid: 'ri.Isic1010Receipt',
   },
-} satisfies ColdChainRecord & { internalDoNotUseMetadata: { rid: string } } as ColdChainRecord;
+} satisfies Isic1010Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1010Receipt;

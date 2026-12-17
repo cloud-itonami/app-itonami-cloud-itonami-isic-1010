@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiateRecallAssessment {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentId: {
-      displayName: 'AssessmentId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    assessmentTimestamp: {
-      displayName: 'AssessmentTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,34 +59,34 @@ export namespace initiateRecallAssessment {
       nullable: false;
       type: 'string';
     };
-    isRecallRecommended: {
-      displayName: 'IsRecallRecommended';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'integer';
     };
-    lotId: {
-      displayName: 'LotId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    recallScope: {
-      displayName: 'RecallScope';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    riskScore: {
-      displayName: 'RiskScore';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    targetLotId: {
-      displayName: 'TargetLotId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +104,16 @@ export namespace initiateRecallAssessment {
   };
 
   /**
-   * Opens a recall evaluation for a processing lot based on contamination risk or safety incident triggers.
+   * Deterministically register a ISIC-1010 concept node from the official codebook.
    */
   export interface Params {
-    readonly assessmentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly assessmentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +123,15 @@ export namespace initiateRecallAssessment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRecallRecommended?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recallScope: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly riskScore: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetLotId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace initiateRecallAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Opens a recall evaluation for a processing lot based on contamination risk or safety incident triggers.
+     * Deterministically register a ISIC-1010 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiateRecallAssessment.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiateRecallAssessment.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Opens a recall evaluation for a processing lot based on contamination risk or safety incident triggers.
+ * Deterministically register a ISIC-1010 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assessmentId
- * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRecallRecommended]
- * @param {ActionParam.PrimitiveType<"string">} [lotId]
- * @param {ActionParam.PrimitiveType<"string">} recallScope
- * @param {ActionParam.PrimitiveType<"double">} riskScore
- * @param {ActionParam.PrimitiveType<"string">} targetLotId
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface initiateRecallAssessment extends ActionDefinition<initiateRecallAssessment.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiateRecallAssessment';
-    description: 'Opens a recall evaluation for a processing lot based on contamination risk or safety incident triggers.';
-    displayName: 'Initiate Recall Assessment';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-1010 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      RecallAssessment: {
+      Isic1010ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiateRecallAssessment.ParamsDefinition;
-    rid: 'ri.action.initiate-recall-assessment';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-recall-assessment';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: initiateRecallAssessment.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'initiateRecallAssessment';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'initiate-recall-assessment';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiateRecallAssessment: initiateRecallAssessment = {
-  apiName: 'initiateRecallAssessment',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'initiate-recall-assessment',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

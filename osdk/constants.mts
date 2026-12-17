@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1010" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-101-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.meatprocessinggovernance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1010" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1010" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Meat Processing Governance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC 1010 meat processing operations covering lot traceability, HACCP inspection, cold-chain monitoring, and governor-gated action approval." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/meat-processing-governance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1010 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1010: cloud-itonami-isic-1010" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1010ToRepositoryAnchor",
+    "fromObject": "Isic1010SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1010ToCanonicalParent",
+    "fromObject": "Isic1010SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1010-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProcessingLot": "lotId",
-  "HaccpCheckpoint": "checkpointId",
-  "ColdChainRecord": "coldChainId",
-  "GovernorApproval": "approvalId",
-  "RobotWorkOrder": "workOrderId",
-  "RecallAssessment": "assessmentId"
+  "Isic1010SchemeEntry": "schemeEntryId",
+  "Isic1010ConceptNode": "conceptNodeId",
+  "Isic1010CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1010Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-intake-lot": {
-    "objectType": "ProcessingLot",
-    "primaryKey": "lotId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1010SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-haccp-measurement": {
-    "objectType": "HaccpCheckpoint",
-    "primaryKey": "checkpointId"
+  "register-concept-node": {
+    "objectType": "Isic1010ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-cold-chain-breach": {
-    "objectType": "ColdChainRecord",
-    "primaryKey": "coldChainId"
-  },
-  "submit-governor-approval": {
-    "objectType": "GovernorApproval",
-    "primaryKey": "approvalId"
-  },
-  "dispatch-robot-work-order": {
-    "objectType": "RobotWorkOrder",
-    "primaryKey": "workOrderId"
-  },
-  "initiate-recall-assessment": {
-    "objectType": "RecallAssessment",
-    "primaryKey": "assessmentId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1010CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

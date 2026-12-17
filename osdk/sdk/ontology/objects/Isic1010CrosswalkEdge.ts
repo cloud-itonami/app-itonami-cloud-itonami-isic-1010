@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessingLot } from './ProcessingLot.js';
-import type { GovernorApproval } from './GovernorApproval.js';
+import type { Isic1010ConceptNode } from './Isic1010ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HaccpCheckpoint {
+export namespace Isic1010CrosswalkEdge {
   export type PropertyKeys =
-    | 'checkpointId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'criticalLimitMax'
-    | 'criticalLimitMin'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinRange'
-    | 'lastMeasuredValue'
-    | 'lastMeasurementTimestamp'
-    | 'lotId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly approvals: GovernorApproval.ObjectSet;
-    readonly parentLot: $SingleLinkAccessor<ProcessingLot>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1010ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckpointId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkpointId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,9 @@ export namespace HaccpCheckpoint {
     /**
      *   property status: active
      *
-     *   display name: 'CriticalLimitMax'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly criticalLimitMax: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CriticalLimitMin'
-     */
-    readonly criticalLimitMin: $PropType['double'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace HaccpCheckpoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinRange'
+     *   display name: 'MappingRelation'
      */
-    readonly isWithinRange: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMeasuredValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMeasuredValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMeasurementTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastMeasurementTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lotId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace HaccpCheckpoint {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HaccpCheckpoint, HaccpCheckpoint.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1010CrosswalkEdge, Isic1010CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HaccpCheckpoint.Props = keyof HaccpCheckpoint.Props,
-  > = $Osdk.Instance<HaccpCheckpoint, OPTIONS, K>;
+    K extends keyof Isic1010CrosswalkEdge.Props = keyof Isic1010CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1010CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HaccpCheckpoint.Props = keyof HaccpCheckpoint.Props,
+    K extends keyof Isic1010CrosswalkEdge.Props = keyof Isic1010CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HaccpCheckpoint extends $ObjectTypeDefinition {
+export interface Isic1010CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HaccpCheckpoint';
-  primaryKeyApiName: 'checkpointId';
+  apiName: 'Isic1010CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HaccpCheckpoint.ObjectSet;
-    props: HaccpCheckpoint.Props;
-    linksType: HaccpCheckpoint.Links;
-    strictProps: HaccpCheckpoint.StrictProps;
-    requiredProps: 'checkpointId';
-    apiName: 'HaccpCheckpoint';
-    description: 'A critical control point record within the Hazard Analysis and Critical Control Points system for a processing line.';
-    displayName: 'HACCP Checkpoint';
+    objectSet: Isic1010CrosswalkEdge.ObjectSet;
+    props: Isic1010CrosswalkEdge.Props;
+    linksType: Isic1010CrosswalkEdge.Links;
+    strictProps: Isic1010CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1010CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1010 concepts to external registries.';
+    displayName: 'ISIC-1010 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface HaccpCheckpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approvals: $ObjectMetadata.Link<GovernorApproval, true>;
-      parentLot: $ObjectMetadata.Link<ProcessingLot, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1010ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checkpointId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckpointId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkpointId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,9 @@ export interface HaccpCheckpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CriticalLimitMax'
+       *   display name: 'CrosswalkEdgeId'
        */
-      criticalLimitMax: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CriticalLimitMin'
-       */
-      criticalLimitMin: $PropertyDef<'double', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface HaccpCheckpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinRange'
+       *   display name: 'MappingRelation'
        */
-      isWithinRange: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMeasuredValue'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMeasuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMeasurementTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastMeasurementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotId'
+       *   display name: 'TargetConceptCode'
        */
-      lotId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface HaccpCheckpoint extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HaccpCheckpoint';
+    rid: 'ri.Isic1010CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'checkpointId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HaccpCheckpoint = {
+export const Isic1010CrosswalkEdge = {
   type: 'object',
-  apiName: 'HaccpCheckpoint',
+  apiName: 'Isic1010CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checkpointId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HaccpCheckpoint',
+    rid: 'ri.Isic1010CrosswalkEdge',
   },
-} satisfies HaccpCheckpoint & { internalDoNotUseMetadata: { rid: string } } as HaccpCheckpoint;
+} satisfies Isic1010CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1010CrosswalkEdge;
